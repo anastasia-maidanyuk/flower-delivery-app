@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import FlowerShopsPage from "./pages/FlowerShopsPage";
 import CartPage from "./pages/CartPage";
-import OrderDetailsPage from "./pages/OrderDetailsPage"; // ✅ імпорт
+import OrderDetailsPage from "./pages/OrderDetailsPage"; // 
 
 function App() {
   return (
