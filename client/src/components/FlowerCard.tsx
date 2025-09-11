@@ -15,7 +15,7 @@ export default function FlowerCard({ flower, onToggleFavorite }: FlowerCardProps
 
   return (
     <div className="flower-card">
-      <img src={flower.imageUrl} alt={flower.name} />
+      <img src={flower.imageurl} alt={flower.name} /> {/* Виправлено тут */}
       <h3>{flower.name}</h3>
       <p>{flower.price} ₴</p>
       <button onClick={handleAdd}>Add to cart</button>
