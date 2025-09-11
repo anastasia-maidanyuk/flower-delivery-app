@@ -1,7 +1,7 @@
 import type { Order } from "../types/order";
 import type { CartItem } from "../utils/cartStorage";
 
-const API_URL = "/api";  // Використовуємо відносний шлях
+const API_URL = "https://flower-delivery-5ahf.onrender.com/api";
 
 export async function createOrder(
   order: Omit<Order, "id"> & { items: CartItem[] }

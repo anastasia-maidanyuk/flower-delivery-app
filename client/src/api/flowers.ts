@@ -1,7 +1,7 @@
 import type { Flower } from "../types/flower";
 
-const API_URL = "/api";  // Використовуємо відносний шлях
-
+const API_URL = "https://flower-delivery-5ahf.onrender.com/api";
+  
 export async function getFlowers(
   shopId?: number,
   sortBy: "price" | "date" = "price",
