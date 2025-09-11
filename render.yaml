@@ -3,12 +3,13 @@ services:
     name: flower-server
     env: node
     plan: free
-    rootDir: server
-    buildCommand: npm install && npm run build && ls -la dist
-    startCommand: npm start
+    buildCommand: npm run build:server
+    startCommand: npm run start:server
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PORT
+        value: 4000
       - key: DB_USER
         fromSecret: DB_USER
       - key: DB_HOST
@@ -19,3 +20,4 @@ services:
         fromSecret: DB_PASSWORD
       - key: DB_PORT
         value: "5432"
+        
