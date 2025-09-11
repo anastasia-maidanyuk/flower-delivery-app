@@ -45,6 +45,11 @@ app.get("/api/flowers", async (req, res) => {
   }
 });
 
+app.use(cors({
+  origin: 'https://flower-client-g2j5.onrender.com',
+  credentials: true
+}));
+
 // 3. Зберегти замовлення
 app.post("/api/orders", async (req, res) => {
   try {

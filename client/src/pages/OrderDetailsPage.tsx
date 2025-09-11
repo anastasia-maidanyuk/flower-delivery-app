@@ -25,12 +25,18 @@ export default function OrderDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const API_URL = "https://flower-delivery-5ahf.onrender.com/api";
+
   useEffect(() => {
     if (!orderId) return;
-    fetch(`http://localhost:4000/orders/${orderId}`)
-      .then(res => { if (!res.ok) throw new Error("Не вдалося отримати замовлення"); return res.json(); })
+
+    fetch(`${API_URL}/orders/${orderId}`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Не вдалося отримати замовлення");
+        return res.json();
+      })
       .then(setOrder)
-      .catch(err => setError(err.message))
+      .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, [orderId]);
 
@@ -38,7 +44,10 @@ export default function OrderDetailsPage() {
   if (error) return <p className="error-message">Помилка: {error}</p>;
   if (!order) return <p>Замовлення не знайдено</p>;
 
-  const totalPrice = order.items.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+  const totalPrice = order.items.reduce(
+    (sum, item) => sum + Number(item.price) * item.quantity,
+    0
+  );
   const localDate = new Date(order.created_at).toLocaleString();
 
   return (
@@ -54,17 +63,21 @@ export default function OrderDetailsPage() {
 
       <h2>Товари:</h2>
       <div className="order-items">
-        {order.items.map(item => (
+        {order.items.map((item) => (
           <div key={item.flower_id} className="order-item">
             <span className="item-name">{item.name}</span>
-            <span className="item-quantity">{item.quantity} × {item.price} ₴</span>
+            <span className="item-quantity">
+              {item.quantity} × {item.price} ₴
+            </span>
           </div>
         ))}
       </div>
 
       <h3 className="total-price">Всього: {totalPrice} ₴</h3>
 
-      <button className="back-button" onClick={() => navigate("/")}>Повернутися до магазину</button>
+      <button className="back-button" onClick={() => navigate("/")}>
+        Повернутися до магазину
+      </button>
     </div>
   );
 }
