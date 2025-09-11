@@ -6,6 +6,11 @@ services:
       - "4000:4000"
     environment:
       NODE_ENV: production
+      DB_USER: ${DB_USER:-postgres}  
+      DB_HOST: ${DB_HOST:-host.docker.internal}  
+      DB_NAME: ${DB_NAME:-flower_delivery}  
+      DB_PASSWORD: ${DB_PASSWORD:-12345} 
+      DB_PORT: ${DB_PORT:-5432}
     extra_hosts:
       - "host.docker.internal:host-gateway" 
 

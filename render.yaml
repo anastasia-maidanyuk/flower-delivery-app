@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: flower-server
+    env: node
+    plan: free
+    buildCommand: cd server && npm install && npm run build
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_USER
+        fromSecret: DB_USER
+      - key: DB_HOST
+        fromSecret: DB_HOST
+      - key: DB_NAME
+        fromSecret: DB_NAME
+      - key: DB_PASSWORD
+        fromSecret: DB_PASSWORD
+      - key: DB_PORT
+        value: "5432"
